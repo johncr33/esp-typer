@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无线打字机 · 固件烧录</title>
+<style>
+  :root{
+    --bg:#0e1015; --card:#191c24; --fg:#e9ecf3; --dim:#8b93a7;
+    --acc:#ff8a3d; --ok:#3ddc84; --err:#ff5a76; --line:#262b36;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:20px;background:var(--bg);color:var(--fg);
+       font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-size:19px;margin:0 0 6px;font-weight:650}
+  .sub{font-size:13px;color:var(--dim);line-height:1.8;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .card h2{font-size:13px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.4px}
+  esp-web-install-button{display:block}
+  esp-web-install-button button,
+  esp-web-install-button::part(button){
+    width:100%;padding:15px;border:0;border-radius:10px;font-size:16px;
+    font-weight:650;color:#14161c;background:var(--acc);cursor:pointer;
+  }
+  .step{font-size:13.5px;line-height:1.9;color:var(--fg);margin:0}
+  .step b{color:var(--acc)}
+  .tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;
+       background:#242936;color:var(--dim);vertical-align:middle;margin-left:6px}
+  code{background:#242936;padding:2px 6px;border-radius:5px;font-size:12px;color:#ffd3a8}
+  .warn{font-size:12.5px;color:var(--err);line-height:1.8}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  td{padding:7px 4px;border-bottom:1px solid var(--line);color:var(--fg)}
+  td:first-child{color:var(--dim);width:42%}
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/esp-web-tools@10.0.0/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>无线打字机 · 固件烧录 <span class="tag">ESP32-S3</span></h1>
+  <div class="sub">把固件写进板子，只需插线 + 点两下。不装驱动、不装 IDE、不按 BOOT。</div>
+
+  <div class="card">
+    <h2>第一步：插上板子</h2>
+    <p class="step">用 <b>Type-C 数据线</b>把板子接到电脑。<br>
+    设备管理器里能看到 <code>COM</code> 口，就说明连上了。</p>
+  </div>
+
+  <div class="card">
+    <h2>第二步：点下面的按钮</h2>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">连接并安装固件</button>
+      <span slot="unsupported">当前浏览器不支持，请用 Chrome 或 Edge</span>
+      <span slot="not-allowed">这个页面必须用 https 打开</span>
+    </esp-web-install-button>
+    <p class="step" style="margin-top:12px">弹出串口列表后，选 <code>COM</code> 那个 → 再点 <b>Install</b>。</p>
+  </div>
+
+  <div class="card">
+    <h2>第三步：等它烧完</h2>
+    <p class="step">进度条走完会提示 <b>Installation complete</b>，大约 15 秒。<br>
+    板子会自动重启，不需要拔线。</p>
+  </div>
+
+  <div class="card">
+    <h2>烧完之后</h2>
+    <table>
+      <tr><td>板子插在哪</td><td>插在目标电脑上（同一个口就是键盘）</td></tr>
+      <tr><td>WiFi 名字</td><td><code>Typer</code></td></tr>
+      <tr><td>WiFi 密码</td><td><code>12345678</code></td></tr>
+      <tr><td>手机打开</td><td><code>192.168.4.1</code></td></tr>
+    </table>
+    <p class="step" style="margin-top:12px">手机连上 Typer 的 WiFi，浏览器打开 <code>192.168.4.1</code>，
+    输入内容点「开始打字」，字就会敲进电脑。</p>
+  </div>
+
+  <div class="card">
+    <h2>常见问题</h2>
+    <p class="warn">· 看不到 COM 口 → 换一根数据线（很多线只能充电）<br>
+    · 点按钮没反应 → 换 Chrome / Edge，别用 IE 或旧版<br>
+    · 报错 Failed to connect → 拔掉再插，或按住 BOOT 再点按钮</p>
+  </div>
+</div>
+</body>
+</html>
